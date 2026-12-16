@@ -1,0 +1,28 @@
+services:
+  nocobase:
+    container_name: nocobase
+    image: nocobase/nocobase:2.2
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DIALECT: postgres
+    depends_on:
+      - postgres
+    volumes:
+      - ./storage:/app/nocobase/storage
+    ports:
+      - '13000:80'
+
+  postgres:
+    container_name: postgres
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ./storage/db/postgres:/var/lib/postgresql
