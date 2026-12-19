@@ -1,4 +1,4 @@
-# Tofu Factory ERP (NocoBase)
+# Nocobase Inventory managment system
 
 Internal ERP for a small food manufacturer, built with NocoBase for the Hire-a-Thon.
 
